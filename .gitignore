@@ -1,3 +1,4 @@
 raw-data/
 .venv/
 extracted-data
+*.npz
