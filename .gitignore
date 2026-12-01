@@ -1,1 +1,3 @@
 raw-data/
+.venv/
+extracted-data
