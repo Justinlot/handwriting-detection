@@ -19,4 +19,5 @@ Build a classifier using data from lecture notes, etc. that detects the creators
 
 ## Neural Networks
 
-1) **Small CNN**: 1 convolutional layer and one linear layer
+1) **MLP**: 4 linear layers (2 hidden layers)
+2) **Small CNN**: 1 convolutional layer and one linear layer
