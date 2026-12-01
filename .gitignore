@@ -2,3 +2,4 @@ raw-data/
 .venv/
 extracted-data
 *.npz
+*/__pycache__/

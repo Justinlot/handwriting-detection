@@ -16,3 +16,7 @@ Build a classifier using data from lecture notes, etc. that detects the creators
 3) Transform data so the model can work with it more easily
 4) Build and train different neural networks
 5) Compare results
+
+## Neural Networks
+
+1) **Small CNN**: 1 convolutional layer and one linear layer
