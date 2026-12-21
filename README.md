@@ -84,3 +84,20 @@ The **Better CNN** ([betterCnn.py](models/betterCnn.py)) with a learning rate of
   Pooling also makes the model less sensitive to small shifts of the character.
 * **Dropout**: the gap between training and validation accuracy (99.6 % vs. 98.5 %) is smaller than for the Extended CNN (99.7 % vs. 97.6 %).
 * **Learning rate 1e-3**: the model reaches 96.7 % after the first epoch. With 1e-6 (model 5) it needs 50 epochs to reach only 94.3 %.
+
+## Website
+
+A small website ([website/](website/)) to try out the Better CNN: draw a single letter or digit on the canvas with the mouse and click **Predict** to see the recognized character and the model's confidence. **Clear** resets the canvas.
+
+The page ([index.html](website/index.html)) sends the drawing as a PNG to a FastAPI server ([server.py](website/server.py)).
+The server applies the same preprocessing as for the training data (crop, scale to 28×28, white on black) and classifies the image with the weights from `model.pt`.
+The model does not distinguish between upper and lower case, so a drawn `a` is shown as `A`.
+
+To start it, `model.pt` has to be in the project root (it is not part of the repository):
+
+```bash
+pip install fastapi uvicorn torch numpy opencv-python-headless
+python website/server.py
+```
+
+Then open <http://127.0.0.1:8001>.
