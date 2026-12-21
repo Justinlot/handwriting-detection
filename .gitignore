@@ -3,3 +3,4 @@ raw-data/
 extracted-data
 *.npz
 */__pycache__/
+model.pt

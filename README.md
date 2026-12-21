@@ -84,9 +84,3 @@ The **Better CNN** ([betterCnn.py](models/betterCnn.py)) with a learning rate of
   Pooling also makes the model less sensitive to small shifts of the character.
 * **Dropout**: the gap between training and validation accuracy (99.6 % vs. 98.5 %) is smaller than for the Extended CNN (99.7 % vs. 97.6 %).
 * **Learning rate 1e-3**: the model reaches 96.7 % after the first epoch. With 1e-6 (model 5) it needs 50 epochs to reach only 94.3 %.
-
-### Possible next steps
-
-* Evaluate the model on the test set, which has not been used yet.
-* Use data augmentation (small rotations, shifts, scaling) to reduce overfitting further.
-* Handle the class imbalance: e.g. `E` has 15,909 samples, `9` only 20.
