@@ -1,19 +1,49 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Erkennt handgeschriebene Buchstaben und Ziffern mit einem CNN.">
+        <meta name="description" content="Recognizes handwritten letters and digits with a CNN.">
         <meta name="author" content="Justin Lotwin">
         <title>Handwriting detection</title>
         <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            button {
+                padding: 15px 20px;
+                font-size: 130%;
+                font-weight: bold;
+                border: none;
+                color: white;
+                background-color: blue;
+                transition: scale 0.2s;
+                border-radius: 5px;
+            }
+            button:hover{
+                scale: 1.02;
+            }
+            button:active{
+                scale: 0.98;
+            }
+            .delete{
+                background-color: red;
+            }
+            #out{
+                font-size: 130%;
+                font-weight: bold;
+            }
             canvas { display: block; margin-bottom: 8px; border: 1px solid #888; cursor: crosshair; touch-action: none; }
         </style>
     </head>
     <body>
+        <h1>Handwriting detection</h1>
         <canvas id="canvas" width="280" height="280"></canvas>
-        <button onclick="predict()">Vorhersage</button>
-        <button onclick="clearCanvas()">Löschen</button>
+        <button onclick="predict()">Predict</button>
+        <button onclick="clearCanvas()" class="delete">Clear</button>
         <pre id="out"></pre>
 
         <script>
@@ -59,10 +89,10 @@
                 });
                 const json = await res.json();
                 out.textContent = res.ok
-                    ? `Vorhersage: ${json.prediction} (${(json.confidence * 100).toFixed(1)} %)`
-                    : `Fehler: ${json.detail}`;
+                    ? `Prediction: ${json.prediction} (${(json.confidence * 100).toFixed(1)}%)`
+                    : `Error: ${json.detail}`;
             } catch (err) {
-                out.textContent = `Fehler: ${err.message}`;
+                out.textContent = `Error: ${err.message}`;
             }
         }
         </script>

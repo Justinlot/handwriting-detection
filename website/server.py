@@ -35,7 +35,7 @@ def to_mnist(img):
     inv = 255 - img
     ys, xs = np.nonzero(inv > 30)
     if len(xs) == 0:
-        raise HTTPException(400, "Das Bild ist leer")
+        raise HTTPException(400, "The image is empty")
     inv = inv[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     h, w = inv.shape
     s = 20.0 / max(h, w)
@@ -55,7 +55,7 @@ def index():
 def predict(image: bytes = Body(media_type="image/png")):
     img = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_GRAYSCALE) if image else None
     if img is None:
-        raise HTTPException(400, "Ungültiges Bild")
+        raise HTTPException(400, "Invalid image")
     x = torch.tensor(to_mnist(img), dtype=torch.float32)[None, None]  # (1, 1, 28, 28)
     with torch.no_grad():
         probs = model(x).softmax(1)[0]
