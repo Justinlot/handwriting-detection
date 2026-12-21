@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Erkennt handgeschriebene Buchstaben und Ziffern mit einem CNN.">
+        <meta name="author" content="Justin Lotwin">
+        <title>Handwriting detection</title>
+        <style>
+            canvas { display: block; margin-bottom: 8px; border: 1px solid #888; cursor: crosshair; touch-action: none; }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas" width="280" height="280"></canvas>
+        <button onclick="predict()">Vorhersage</button>
+        <button onclick="clearCanvas()">Löschen</button>
+        <pre id="out"></pre>
+
+        <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const out = document.getElementById("out");
+
+        function clearCanvas() {
+            ctx.fillStyle = "white";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            out.textContent = "";
+        }
+
+        ctx.lineWidth = 18;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "black";
+        clearCanvas();
+
+        function draw(e) {
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left - canvas.clientLeft, e.clientY - rect.top - canvas.clientTop);
+            ctx.stroke();
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0) return;
+            canvas.setPointerCapture(e.pointerId);
+            ctx.beginPath();
+            draw(e);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+            if (canvas.hasPointerCapture(e.pointerId)) draw(e);
+        });
+
+        async function predict() {
+            try {
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+                const res = await fetch("http://127.0.0.1:8001/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "image/png" },
+                    body: blob,
+                });
+                const json = await res.json();
+                out.textContent = res.ok
+                    ? `Vorhersage: ${json.prediction} (${(json.confidence * 100).toFixed(1)} %)`
+                    : `Fehler: ${json.detail}`;
+            } catch (err) {
+                out.textContent = `Fehler: ${err.message}`;
+            }
+        }
+        </script>
+    </body>
+</html>
